@@ -1,0 +1,916 @@
+/* ─────────────────────────────────────────────
+   SkinPassport.css  –  Personal Skin Health Passport
+   Primary: #176b53 / #1a9e79  (teal-green)
+   Accent:  #6f42c1             (journal purple)
+───────────────────────────────────────────── */
+
+/* ── Root & Layout ─────────────────────────────────────────── */
+.sp-root {
+  min-height: 100vh;
+  background: #f4f7f6;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+}
+
+/* ── Header ────────────────────────────────────────────────── */
+.sp-header {
+  background: linear-gradient(135deg, #176b53 0%, #1a9e79 100%);
+  color: #fff;
+  padding: 0;
+}
+
+.sp-header__content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sp-header__title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+  letter-spacing: -0.3px;
+}
+
+.sp-header__subtitle {
+  margin: 0;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+.sp-header__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.sp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  text-decoration: none;
+}
+
+.sp-btn--primary {
+  background: #176b53;
+  color: #fff;
+  border-color: #176b53;
+}
+.sp-btn--primary:hover:not(:disabled) {
+  background: #1a9e79;
+  border-color: #1a9e79;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(23, 107, 83, 0.3);
+}
+
+.sp-btn--outline {
+  background: transparent;
+  color: #176b53;
+  border-color: #176b53;
+}
+.sp-btn--outline:hover:not(:disabled) {
+  background: #176b53;
+  color: #fff;
+}
+
+.sp-btn--white {
+  background: #fff;
+  color: #176b53;
+  border-color: #fff;
+}
+.sp-btn--white:hover {
+  background: #e8f5f0;
+}
+
+.sp-btn--outline-white {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+.sp-btn--outline-white:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.sp-btn--full {
+  width: 100%;
+  justify-content: center;
+}
+
+.sp-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sp-btn-text {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  font-size: 0.82rem;
+  cursor: pointer;
+  padding: 4px 0;
+  text-decoration: underline;
+}
+
+/* ── Tabs ──────────────────────────────────────────────────── */
+.sp-tabs {
+  background: #fff;
+  border-bottom: 1px solid #e2e8e5;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.sp-tabs__bar {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  padding: 0 16px;
+}
+
+.sp-tabs__btn {
+  padding: 16px 24px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6b7b74;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+  letter-spacing: 0.2px;
+}
+
+.sp-tabs__btn:hover {
+  color: #176b53;
+  background: #f0faf6;
+}
+
+.sp-tabs__btn--active {
+  color: #176b53;
+  border-bottom-color: #1a9e79;
+  background: #f0faf6;
+}
+
+/* ── Content area ──────────────────────────────────────────── */
+.sp-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+/* ── Loading ───────────────────────────────────────────────── */
+.sp-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 0;
+  gap: 16px;
+  color: #6b7b74;
+}
+
+.sp-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e2e8e5;
+  border-top-color: #1a9e79;
+  border-radius: 50%;
+  animation: sp-spin 0.8s linear infinite;
+}
+
+@keyframes sp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Empty State ───────────────────────────────────────────── */
+.sp-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 80px 24px;
+  gap: 16px;
+}
+
+.sp-empty-icon {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.sp-empty-state h3 {
+  font-size: 1.4rem;
+  color: #2c3e35;
+  margin: 0;
+}
+
+.sp-empty-state p {
+  color: #6b7b74;
+  max-width: 420px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.sp-empty-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* ── Timeline ──────────────────────────────────────────────── */
+.sp-timeline {
+  position: relative;
+  padding-left: 48px;
+}
+
+.sp-timeline__line {
+  position: absolute;
+  left: 18px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, #1a9e79, #6f42c1);
+  border-radius: 2px;
+  opacity: 0.4;
+}
+
+.sp-timeline__card {
+  position: relative;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  border-left: 4px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sp-timeline__card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.sp-timeline__card--ai {
+  border-left-color: #1a9e79;
+}
+
+.sp-timeline__card--journal {
+  border-left-color: #6f42c1;
+}
+
+.sp-timeline__dot {
+  position: absolute;
+  left: -38px;
+  top: 22px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px currentColor;
+}
+
+.sp-timeline__dot--ai {
+  background: #1a9e79;
+  color: #1a9e79;
+}
+
+.sp-timeline__dot--journal {
+  background: #6f42c1;
+  color: #6f42c1;
+}
+
+/* ── Card internals ────────────────────────────────────────── */
+.sp-card__badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.sp-date-badge {
+  background: #f4f7f6;
+  color: #4a5e57;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid #dce9e4;
+}
+
+.sp-type-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.sp-type-badge--ai {
+  background: #e6f7f2;
+  color: #176b53;
+}
+
+.sp-type-badge--journal {
+  background: #f0eafb;
+  color: #6f42c1;
+}
+
+.sp-urgency-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: capitalize;
+}
+
+.badge-low {
+  background: #d4edda;
+  color: #155724;
+}
+
+.badge-moderate {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.badge-high {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.sp-card__condition {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1c2e28;
+  margin: 0 0 10px;
+}
+
+.sp-confidence-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sp-confidence-bar__track {
+  flex: 1;
+  height: 6px;
+  background: #e2e8e5;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.sp-confidence-bar__fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.sp-confidence-bar__fill--ai {
+  background: linear-gradient(90deg, #1a9e79, #176b53);
+}
+
+.sp-confidence-bar__label {
+  font-size: 0.8rem;
+  color: #6b7b74;
+  white-space: nowrap;
+}
+
+.sp-card__symptoms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.sp-symptom-chip {
+  background: #e6f7f2;
+  color: #176b53;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.sp-symptom-chip--journal {
+  background: #f0eafb;
+  color: #6f42c1;
+}
+
+.sp-card__description {
+  color: #4a5e57;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+
+.sp-card__photo {
+  margin: 8px 0;
+}
+
+.sp-card__photo img {
+  max-width: 160px;
+  max-height: 120px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 2px solid #e2e8e5;
+}
+
+.sp-card__linked {
+  font-size: 0.8rem;
+  color: #6b7b74;
+  margin-bottom: 4px;
+}
+
+.sp-card__meta {
+  font-size: 0.8rem;
+  color: #9aaca6;
+  margin-top: 8px;
+}
+
+/* ── Section Header ────────────────────────────────────────── */
+.sp-section-header {
+  margin-bottom: 28px;
+}
+
+.sp-section-header h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1c2e28;
+  margin: 0 0 6px;
+}
+
+.sp-section-header p {
+  color: #6b7b74;
+  margin: 0;
+  font-size: 0.93rem;
+}
+
+/* ── Form ──────────────────────────────────────────────────── */
+.sp-add-entry {
+  max-width: 680px;
+}
+
+.sp-form {
+  background: #fff;
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sp-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-form__label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #2c3e35;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sp-form__input,
+.sp-form__select,
+.sp-form__textarea {
+  padding: 11px 14px;
+  border: 1.5px solid #dce9e4;
+  border-radius: 8px;
+  font-size: 0.93rem;
+  color: #2c3e35;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+
+.sp-form__input:focus,
+.sp-form__select:focus,
+.sp-form__textarea:focus {
+  outline: none;
+  border-color: #1a9e79;
+  box-shadow: 0 0 0 3px rgba(26, 158, 121, 0.12);
+}
+
+.sp-form__textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Checkboxes */
+.sp-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.sp-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #2c3e35;
+  user-select: none;
+}
+
+.sp-checkbox-input {
+  display: none;
+}
+
+.sp-checkbox-custom {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #b0c9c0;
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  position: relative;
+  background: #fff;
+}
+
+.sp-checkbox-input:checked + .sp-checkbox-custom {
+  background: #176b53;
+  border-color: #176b53;
+}
+
+.sp-checkbox-input:checked + .sp-checkbox-custom::after {
+  content: "✓";
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Radios */
+.sp-radio-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sp-radio-label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.sp-radio-input {
+  display: none;
+}
+
+.sp-radio-btn {
+  padding: 8px 22px;
+  border-radius: 22px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+  background: #f4f7f6;
+  color: #6b7b74;
+}
+
+.sp-radio-input:checked + .sp-radio-btn--mild {
+  background: #d4edda;
+  color: #155724;
+  border-color: #28a745;
+}
+
+.sp-radio-input:checked + .sp-radio-btn--moderate {
+  background: #fff3cd;
+  color: #856404;
+  border-color: #ffc107;
+}
+
+.sp-radio-input:checked + .sp-radio-btn--severe {
+  background: #f8d7da;
+  color: #721c24;
+  border-color: #dc3545;
+}
+
+.sp-radio-btn:hover {
+  background: #e8f5f0;
+  border-color: #1a9e79;
+  color: #176b53;
+}
+
+/* Upload area */
+.sp-upload-area {
+  border: 2px dashed #b0c9c0;
+  border-radius: 10px;
+  padding: 28px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #6b7b74;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  background: #f9fdfb;
+}
+
+.sp-upload-area:hover {
+  border-color: #1a9e79;
+  background: #f0faf6;
+}
+
+.sp-upload-icon {
+  font-size: 2rem;
+}
+
+.sp-upload-hint {
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+
+.sp-upload-preview {
+  max-width: 100%;
+  max-height: 180px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* ── Export Tab ────────────────────────────────────────────── */
+.sp-export {
+  max-width: 680px;
+}
+
+.sp-export__card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 36px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.sp-export__illustration {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.sp-export__card h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1c2e28;
+  margin: 0;
+}
+
+.sp-export__card p {
+  color: #6b7b74;
+  max-width: 440px;
+  line-height: 1.6;
+  margin: 0;
+  font-size: 0.93rem;
+}
+
+.sp-export__stats {
+  display: flex;
+  gap: 24px;
+  background: #f4f7f6;
+  border-radius: 10px;
+  padding: 18px 24px;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.sp-export__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.sp-export__stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #176b53;
+}
+
+.sp-export__stat-label {
+  font-size: 0.8rem;
+  color: #6b7b74;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* Consent */
+.sp-consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  padding: 16px;
+  background: #f4f7f6;
+  border-radius: 10px;
+  border: 2px solid #dce9e4;
+  width: 100%;
+  transition: border-color 0.2s ease;
+}
+
+.sp-consent-label:hover {
+  border-color: #1a9e79;
+}
+
+.sp-consent-checkbox {
+  display: none;
+}
+
+.sp-consent-custom {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #b0c9c0;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all 0.15s ease;
+  position: relative;
+  background: #fff;
+}
+
+.sp-consent-checkbox:checked + .sp-consent-custom {
+  background: #176b53;
+  border-color: #176b53;
+}
+
+.sp-consent-checkbox:checked + .sp-consent-custom::after {
+  content: "✓";
+  position: absolute;
+  top: -2px;
+  left: 3px;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.sp-consent-text {
+  font-size: 0.88rem;
+  color: #4a5e57;
+  line-height: 1.6;
+}
+
+.sp-export__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.sp-export__actions .sp-btn {
+  flex: 1;
+  min-width: 160px;
+  max-width: 220px;
+  justify-content: center;
+}
+
+.sp-consent-hint {
+  font-size: 0.82rem;
+  color: #e74c3c;
+  margin: 0;
+}
+
+/* ── Toast ─────────────────────────────────────────────────── */
+.sp-toast {
+  position: fixed;
+  bottom: 28px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
+  animation: sp-slide-up 0.3s ease;
+}
+
+.sp-toast--success {
+  background: #176b53;
+  color: #fff;
+}
+
+.sp-toast--error {
+  background: #dc3545;
+  color: #fff;
+}
+
+.sp-toast__close {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1rem;
+  opacity: 0.8;
+  padding: 0;
+  line-height: 1;
+}
+
+.sp-toast__close:hover {
+  opacity: 1;
+}
+
+@keyframes sp-slide-up {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .sp-header__content {
+    padding: 24px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sp-header__title {
+    font-size: 1.4rem;
+  }
+
+  .sp-content {
+    padding: 20px 14px 48px;
+  }
+
+  .sp-timeline {
+    padding-left: 34px;
+  }
+
+  .sp-timeline__dot {
+    left: -26px;
+  }
+
+  .sp-tabs__btn {
+    padding: 14px 14px;
+    font-size: 0.85rem;
+  }
+
+  .sp-form {
+    padding: 22px 16px;
+  }
+
+  .sp-export__card {
+    padding: 24px 16px;
+  }
+
+  .sp-checkbox-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sp-toast {
+    bottom: 14px;
+    right: 12px;
+    left: 12px;
+  }
+}
+
+@media print {
+  .sp-header__actions,
+  .sp-tabs,
+  .sp-toast,
+  .sp-btn {
+    display: none !important;
+  }
+  .sp-root {
+    background: #fff;
+  }
+}

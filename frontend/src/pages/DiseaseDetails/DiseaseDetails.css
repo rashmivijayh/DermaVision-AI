@@ -1,0 +1,131 @@
+/* ===== Disease Page ===== */
+
+.disease-page{
+    background:#f8fbff;
+    min-height:100vh;
+}
+
+/* ===== Banner ===== */
+
+.disease-banner{
+    background:linear-gradient(135deg,#2563EB,#0EA5E9);
+    color:white;
+    text-align:center;
+    padding:70px 8%;
+}
+
+.disease-banner h1{
+    font-size:48px;
+    margin-bottom:15px;
+    font-weight:700;
+}
+
+.disease-banner p{
+    font-size:18px;
+    max-width:750px;
+    margin:auto;
+    line-height:1.8;
+}
+
+/* ===== Content ===== */
+
+.disease-details-content{
+    max-width:1200px;
+    margin:60px auto;
+    display:grid;
+    grid-template-columns:400px 1fr;
+    gap:50px;
+    padding:0 8%;
+}
+
+/* ===== Image ===== */
+
+.disease-image{
+    width:100%;
+    border-radius:25px;
+    box-shadow:0 20px 45px rgba(0,0,0,.12);
+    object-fit:cover;
+}
+
+/* ===== Info ===== */
+
+.disease-info{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+.disease-info section{
+    background:white;
+    padding:28px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(37,99,235,.08);
+    transition:.3s;
+}
+
+.disease-info section:hover{
+    transform:translateY(-5px);
+    box-shadow:0 20px 40px rgba(37,99,235,.15);
+}
+
+.disease-info h2{
+    color:#2563EB;
+    margin-bottom:15px;
+    font-size:26px;
+}
+
+.disease-info p{
+    color:#475569;
+    line-height:1.9;
+    font-size:16px;
+}
+
+.disease-info ul{
+    margin-top:15px;
+    padding-left:20px;
+}
+
+.disease-info li{
+    margin-bottom:12px;
+    color:#475569;
+    line-height:1.8;
+}
+
+/* ===== Responsive ===== */
+
+@media(max-width:992px){
+
+.disease-details-content{
+    grid-template-columns:1fr;
+}
+
+.disease-image{
+    max-width:500px;
+    margin:auto;
+}
+
+}
+
+@media(max-width:768px){
+
+.disease-banner{
+    padding:50px 20px;
+}
+
+.disease-banner h1{
+    font-size:36px;
+}
+
+.disease-banner p{
+    font-size:16px;
+}
+
+.disease-content{
+    padding:0 20px;
+}
+
+.disease-info h2{
+    font-size:22px;
+}
+
+}

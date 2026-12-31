@@ -1,0 +1,75 @@
+:root {
+  /* reusable variables */
+  --primary-color: #084974;
+  --secondary-color: #495057;
+  --background-color: #f8f9fa;
+  --white-color: #ffffff;
+  
+  --font-family: 'Arial', sans-serif;
+
+  --font-size-heading-1: 3rem;
+  --font-size-heading-2: 2.5rem;
+  --font-size-heading-3: 2rem;
+  --font-size-body: 1.2rem;
+  --font-size-small: 1rem;
+
+  --border-radius-small: 8px;
+  --border-radius-large: 30px;
+
+  --transition-default: 0.3s ease;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  background-color: var(--background-color);
+  color: var(--secondary-color);
+}
+
+/* Universal Button Styles */
+button {
+    font-family:inherit;
+    cursor:pointer;
+
+}
+
+button:hover,
+.cta-button:hover {
+  background-color: #7dadc4;
+}
+
+
+/* Links */
+a {
+  text-decoration: none;
+  color: var(--primary-color);
+  transition: color var(--transition-default);
+}
+
+/* Container */
+.container {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+}
+
+/* Utility classes */
+.text-center {
+  text-align: center;
+}
+
+.bg-primary {
+  background-color: var(--primary-color);
+  color: var(--white-color);
+}
+
+.bg-secondary {
+  background-color: var(--secondary-color);
+  color: var(--white-color);
+}
+
+.rounded-large {
+  border-radius: var(--border-radius-large);
+}

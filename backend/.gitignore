@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+uploads/
+*.log
+__pycache__/
+modelenv/
+venv/
